@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Order Receipt | BakeHouse.co</title>
+
+  <meta name="description" content="Order receipt page for BakeHouse.co, confirming successful checkout." />
+  <meta name="keywords" content="order receipt, checkout confirmation, bakery" />
+  <meta name="author" content="Group 4" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --strawberry: #f7a8b8;
+      --vanilla: #fff8e7;
+      --chocolate: #5a3e36;
+      --pink-light: #ffdce6;
+      --shadow: rgba(0,0,0,0.1);
+    }
+
+    { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+    body { background: var(--vanilla); color: var(--chocolate); overflow-x:hidden; position:relative; }
+
+
+    #sparkle-container {
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:1000;
+    }
+    .sparkle {
+      position:absolute;
+      width:8px;
+      height:8px;
+      background:white;
+      border-radius:50%;
+      box-shadow:0 0 10px white;
+      animation:sparkleAnim 1.5s linear infinite;
+    }
+    @keyframes sparkleAnim {
+      0% { transform:scale(1) rotate(0deg); opacity:1; }
+      50% { transform:scale(1.8) rotate(90deg); opacity:0.6; }
+      100% { transform:scale(1) rotate(180deg); opacity:0; }
+    }
+
+    .fade-section { opacity:0; transform:translateY(30px); transition: all 0.8s ease-out; }
+    .fade-section.visible { opacity:1; transform:translateY(0); }
+
+    .container {
+      width:90%;
+      max-width:700px;
+      margin:40px auto;
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 5px 14px var(--shadow);
+    }
+
+    h1, h2 {
+      text-align:center;
+      margin-bottom:15px;
+    }
+
+    .success {
+      text-align:center;
+      font-size:1.1rem;
+      margin-bottom:25px;
+      color:#2e7d32;
+      font-weight:bold;
+    }
+
+    .section {
+      margin-bottom:25px;
+    }
+
+    .section h3 {
+      margin-bottom:10px;
+      border-bottom:2px solid var(--pink-light);
+      padding-bottom:5px;
+    }
+
+    .item {
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:8px;
+      opacity:0;
+      transform:translateY(20px);
+      transition: all 0.5s ease-out;
+    }
+    .item.visible {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .total {
+      text-align:right;
+      font-weight:bold;
+      font-size:1.1rem;
+      margin-top:10px;
+    }
+
+    .btn {
+      display:block;
+      width:200px;
+      margin:30px auto 0;
+      padding:12px;
+      text-align:center;
+      background:var(--strawberry);
+      color:white;
+      text-decoration:none;
+      border-radius:30px;
+      transition:0.3s;
+    }
+
+    .btn:hover {
+      background:var(--pink-light);
+      color:var(--chocolate);
+    }
+
+    footer {
+      text-align:center;
+      margin-top:30px;
+      font-size:0.9rem;
+    }
+
+    /* FLOATING COOKIE */
+    .floating-cookie {
+      position:absolute;
+      width:30px;
+      height:30px;
+      background: url('cookie.png') no-repeat center/contain;
+      animation: floatCookie 4s ease-in-out infinite;
+      pointer-events:none;
+      z-index:1000;
+    }
+    @keyframes floatCookie {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(15deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div id="sparkle-container"></div>
+
+<div class="container fade-section">
+  <h1>BakeHouse.co</h1>
+  <h2>Order Receipt</h2>
+  <p class="success">Payment Successful • Thank you for your purchase</p>
+
+  <div class="section fade-section">
+    <h3>Customer Details</h3>
+    <p id="customer-info"></p>
+  </div>
+
+  <div class="section fade-section">
+    <h3>Order Summary</h3>
+    <div id="receipt-items"></div>
+    <p class="total" id="receipt-total"></p>
+  </div>
+
+  <a href="index.html" class="btn fade-section">Back to Home</a>
+</div>
+
+<footer>
+  <p>This website is developed for IML254 educational purposes only.</p>
+  <p>&copy; 2026 BakeHouse.co</p>
+</footer>
+
+<script>
+
+  const sparkleContainer = document.getElementById("sparkle-container");
+  function createSparkle() {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.style.left = Math.random() * window.innerWidth + "px";
+    sparkle.style.top = Math.random() * window.innerHeight + "px";
+    sparkleContainer.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 1500);
+  }
+  setInterval(createSparkle, 200);
+
+
+  function createCookie() {
+    const cookie = document.createElement("div");
+    cookie.classList.add("floating-cookie");
+    cookie.style.left = Math.random() * window.innerWidth + "px";
+    cookie.style.top = Math.random() * window.innerHeight + "px";
+    document.body.appendChild(cookie);
+    setTimeout(() => cookie.remove(), 5000);
+  }
+  setInterval(createCookie, 1500);
+
+
+  const fadeSections = document.querySelectorAll('.fade-section');
+  function checkVisibility() {
+    fadeSections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 50) {
+        section.classList.add('visible');
+      }
+    });
+
+    const items = document.querySelectorAll('.item');
+    items.forEach((item, index) => {
+      const rect = item.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 50) {
+        setTimeout(() => item.classList.add('visible'), index * 150);
+      }
+    });
+  }
+  window.addEventListener('scroll', checkVisibility);
+  window.addEventListener('load', checkVisibility);
+
+  const receiptItemsDiv = document.getElementById("receipt-items");
+  const receiptTotal = document.getElementById("receipt-total");
+  const customerInfo = document.getElementById("customer-info");
+
+  const cart = JSON.parse(localStorage.getItem("receiptCart")) || [];
+  const customer = JSON.parse(localStorage.getItem("receiptCustomer")) || {};
+
+  let total = 0;
+
+  if (cart.length === 0) {
+    receiptItemsDiv.innerHTML = "<p>No order data found.</p>";
+  } else {
+    cart.forEach(item => {
+      total += item.price * item.quantity;
+      const div = document.createElement("div");
+      div.classList.add("item");
+      div.innerHTML = `<span>${item.name} × ${item.quantity}</span><span>RM${(item.price * item.quantity).toFixed(2)}</span>`;
+      receiptItemsDiv.appendChild(div);
+    });
+    receiptTotal.textContent = "Total Paid: RM" + total.toFixed(2);
+  }
+
+  if (customer.name) {
+    customerInfo.innerHTML = `
+      <strong>Name:</strong> ${customer.name}<br>
+      <strong>Email:</strong> ${customer.email}<br>
+      <strong>Phone:</strong> ${customer.phone}<br>
+      <strong>Address:</strong> ${customer.address}
+    `;
+  } else {
+    customerInfo.textContent = "Customer information unavailable.";
+  }
+
+  // Clear storage after showing receipt
+  localStorage.removeItem("receiptCart");
+  localStorage.removeItem("receiptCustomer");
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+
+const fadeSections = document.querySelectorAll('.fade-section');
+
+function checkVisibility() {
+  fadeSections.forEach(section => {
+    const rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 100) {
+      section.classList.add("visible");
+    }
+  });
+}
+
+window.addEventListener("scroll", checkVisibility);
+checkVisibility();
+
+
+const sparkleContainer = document.getElementById("sparkle-container");
+
+function createSparkle() {
+  const sparkle = document.createElement("div");
+  sparkle.classList.add("sparkle");
+
+  sparkle.style.left = Math.random() * window.innerWidth + "px";
+  // vertical position slightly ahead of current scroll
+  sparkle.style.top = window.scrollY + (Math.random() * 200) + "px";
+
+  sparkleContainer.appendChild(sparkle);
+
+  setTimeout(() => {
+    sparkle.remove();
+  }, 1500);
+}
+
+let sparkleTimer = 0;
+
+window.addEventListener("scroll", () => {
+  const now = Date.now();
+  if (now - sparkleTimer > 120) {  // every 120ms
+    createSparkle();
+    sparkleTimer = now;
+  }
+});

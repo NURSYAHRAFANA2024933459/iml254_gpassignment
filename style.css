@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+
+<head>
+  <title>About Us | BakeHouse.co</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="description" content="Online selling cookie website for IML254 group project" />
+  <meta name="keywords" content="cookies, bakery, online cookies" />
+  <meta name="author" content="Group 4" />
+  <link rel="stylesheet" type="text/css" href="css/style.css" />
+</head>
+
+<body>
+
+  <div id="header">
+    <h1>BakeHouse.co</h1>
+    <p>Freshly Baked Cookies For You</p>
+  </div>
+
+ 
+  <div id="navigation">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="mission_vision.html">Mission & Vision</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="cart.html">Shopping Cart</a></li>
+    <li><a href="checkout.html">Checkout</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="profile.html">Profile</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li><a href="group.html">Group</a></li>
+  </ul>
+</div>
+
+
+  <div id="content">
+  <h2>About Cookie Delight</h2>
+
+  <p>
+    Cookie Delight is a corporate website developed to showcase a fictional
+    cookie business that offers a wide variety of freshly baked cookies.
+    This website is created as part of the IML254 group project for learning
+    XHTML and CSS in web content development.
+  </p>
+
+  <p>
+    Our company focuses on providing high-quality cookies made from carefully
+    selected ingredients. We aim to give customers a pleasant and enjoyable
+    online shopping experience.
+  </p>
+
+  <p>
+    Cookie Delight also values creativity and innovation by introducing
+    special edition cookies and seasonal flavours to attract customers.
+  </p>
+</div>
+
+
+  <div id="footer">
+    <p>
+      This website is not the official website of BakeHouse.co<br />
+      This website was developed for the IML254 subject, and for Educational purposes only.<br />
+      Last updated: January 2026
+    </p>
+
+    <p>&copy; 2026 BakeHouse.co</p>
+  </div>
+
+</body>
+</html>

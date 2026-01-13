@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout | BakeHouse.co</title>
+
+  <meta name="description" content="Checkout page for BakeHouse.co, a fictional cookie website developed for IML254 group project." />
+  <meta name="keywords" content="cookies, bakery, online cookies, checkout, order" />
+  <meta name="author" content="Group 4" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --strawberry: #f7a8b8;
+      --vanilla: #fff8e7;
+      --chocolate: #5a3e36;
+      --pink-light: #ffdce6;
+      --brown-light: #8b5e52;
+      --shadow: rgba(0,0,0,0.1);
+    }
+
+    { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+    body { background: var(--vanilla); color: var(--chocolate); overflow-x:hidden; }
+
+    .site-header { background: var(--vanilla); padding:20px; display:flex; justify-content:center; }
+    .branding { display:flex; align-items:center; gap:20px; }
+    .branding img { width:80px; border-radius:50%; box-shadow:0 4px 10px var(--shadow); }
+    .tagline { font-size:0.9rem; color: var(--brown-light); }
+
+    .main-nav { background: linear-gradient(90deg, var(--strawberry), var(--vanilla), var(--chocolate)); padding:10px 0; position:sticky; top:0; z-index:10; }
+    .main-nav ul { list-style:none; display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+    .main-nav a { background:white; padding:8px 16px; border-radius:50px; font-size:0.9rem; text-decoration:none; color:var(--chocolate); box-shadow:0 3px 6px var(--shadow); transition:0.3s; }
+    .main-nav a:hover, .main-nav .active { background:var(--pink-light); transform:translateY(-3px); }
+
+    .content { width:90%; margin:auto; padding:40px 0; }
+    .content h2 { text-align:center; margin-bottom:20px; }
+    .content p { margin-bottom:20px; line-height:1.6; text-align:center; }
+
+    #order-summary {
+      background:white;
+      padding:20px;
+      border-radius:20px;
+      box-shadow:0 5px 14px var(--shadow);
+      max-width:600px;
+      margin:0 auto 30px;
+    }
+
+    form {
+      background:white;
+      padding:20px;
+      border-radius:20px;
+      box-shadow:0 5px 14px var(--shadow);
+      max-width:600px;
+      margin:auto;
+    }
+
+    fieldset {
+      border:1px solid var(--chocolate);
+      padding:15px;
+      margin-bottom:15px;
+      border-radius:15px;
+    }
+
+    legend { font-weight:bold; }
+
+    input[type=text], input[type=email], input[type=tel], textarea {
+      width:100%;
+      padding:8px;
+      margin-top:5px;
+      border:1px solid #ccc;
+      border-radius:8px;
+    }
+
+    input[type=submit], input[type=reset] {
+      padding:10px 20px;
+      border:none;
+      border-radius:20px;
+      cursor:pointer;
+      margin-right:10px;
+      transition:0.3s;
+    }
+
+    input[type=submit] {
+      background: var(--strawberry);
+      color:white;
+    }
+
+    input[type=submit]:hover {
+      background: var(--pink-light);
+      color: var(--chocolate);
+    }
+
+    input[type=reset] {
+      background:#ccc;
+      color: var(--chocolate);
+    }
+
+    input[type=reset]:hover {
+      background:#bbb;
+    }
+
+    .fade-section {
+      opacity:0;
+      transform:translateY(40px);
+      transition: all 0.8s ease-out;
+    }
+
+    .fade-section.visible {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    #sparkle-container {
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:1000;
+    }
+
+    .sparkle {
+      position:absolute;
+      width:8px;
+      height:8px;
+      background:white;
+      border-radius:50%;
+      box-shadow:0 0 10px white;
+      animation:sparkleAnim 1.5s linear infinite;
+    }
+
+    @keyframes sparkleAnim {
+      0% { transform:scale(1) rotate(0deg); opacity:1; }
+      50% { transform:scale(1.8) rotate(90deg); opacity:0.6; }
+      100% { transform:scale(1) rotate(180deg); opacity:0; }
+    }
+
+    .site-footer {
+      background: var(--vanilla);
+      text-align:center;
+      padding:30px 0;
+    }
+
+    .footer-ribbon {
+      height:8px;
+      width:100%;
+      background: linear-gradient(90deg, var(--strawberry), var(--vanilla), var(--chocolate));
+      margin-bottom:10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="sparkle-container"></div>
+
+<header class="site-header fade-section">
+  <div class="branding">
+    <img src="logo.jpg" alt="Logo">
+    <div>
+      <h1>BakeHouse.co</h1>
+      <p class="tagline">Freshly Baked Cookies Every Day</p>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav fade-section">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="cart.html">Shopping Cart</a></li>
+    <li><a href="checkout.html" class="active">Checkout</a></li>
+    <li><a href="receipt.html" >Receipt</a></li>
+  </ul>
+</nav>
+
+<main class="content fade-section">
+  <h2>Checkout</h2>
+  <p>Please review your order and complete the form below.</p>
+
+  <div id="order-summary">
+    <h3 style="text-align:center;">Your Order</h3>
+    <div id="checkout-items"></div>
+    <p id="checkout-total" style="text-align:center; font-weight:bold;"></p>
+  </div>
+
+  <form id="checkoutForm">
+    <fieldset>
+      <legend>Customer Information</legend>
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email" required>
+      <input type="tel" placeholder="Phone Number" required>
+    </fieldset>
+
+    <fieldset>
+      <legend>Delivery Address</legend>
+      <textarea rows="4" placeholder="Your Address" required></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Payment Method</legend>
+      <input type="radio" name="payment" required> Credit Card<br>
+      <input type="radio" name="payment"> Debit Card<br>
+      <input type="radio" name="payment"> Cash on Delivery
+    </fieldset>
+
+    <input type="submit" value="Place Order">
+    <input type="reset" value="Clear">
+  </form>
+</main>
+
+<footer class="site-footer fade-section">
+  <div class="footer-ribbon"></div>
+  <p>This website is developed for IML254 educational purposes.</p>
+  <p>&copy; 2026 BakeHouse.co</p>
+</footer>
+
+<script>
+  const fadeSections = document.querySelectorAll('.fade-section');
+  function checkVisibility() {
+    fadeSections.forEach(section => {
+      if (section.getBoundingClientRect().top < window.innerHeight - 100) {
+        section.classList.add('visible');
+      }
+    });
+  }
+  window.addEventListener('scroll', checkVisibility);
+  checkVisibility();
+
+  const sparkleContainer = document.getElementById("sparkle-container");
+  window.addEventListener("scroll", () => {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.style.left = Math.random() * window.innerWidth + "px";
+    sparkle.style.top = window.scrollY + "px";
+    sparkleContainer.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 1500);
+  });
+
+  const checkoutItemsDiv = document.getElementById("checkout-items");
+  const checkoutTotalText = document.getElementById("checkout-total");
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function displayCheckoutItems() {
+    let total = 0;
+    checkoutItemsDiv.innerHTML = "";
+
+    if (cart.length === 0) {
+      checkoutItemsDiv.innerHTML = "<p style='text-align:center;'>Your cart is empty.</p>";
+      return;
+    }
+
+    cart.forEach(item => {
+      total += item.price * item.quantity;
+      checkoutItemsDiv.innerHTML += `<p style="text-align:center;">${item.name} × ${item.quantity} — RM${(item.price * item.quantity).toFixed(2)}</p>`;
+    });
+
+    checkoutTotalText.textContent = "Total: RM" + total.toFixed(2);
+  }
+
+  displayCheckoutItems();
+
+
+  document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    
+    const customer = {
+      name: this.querySelector('input[type="text"]').value,
+      email: this.querySelector('input[type="email"]').value,
+      phone: this.querySelector('input[type="tel"]').value,
+      address: this.querySelector('textarea').value,
+      payment: this.querySelector('input[name="payment"]:checked')?.nextSibling?.textContent.trim() || 'Not specified'
+    };
+
+
+    localStorage.setItem("receiptCart", JSON.stringify(cart));
+    localStorage.setItem("receiptCustomer", JSON.stringify(customer));
+
+ 
+    localStorage.removeItem("cart");
+
+
+    window.location.href = "receipt.html";
+  });
+</script>
+
+</body>
+</html>
